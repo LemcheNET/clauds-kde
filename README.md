@@ -434,11 +434,31 @@ Clauds is a macOS menu bar app by [Razvan Tanase](https://github.com/codeFi). Th
 a fork of it and is now a separate repository. It holds the KDE Plasma port, written in C++ with
 Qt 6 and KDE Frameworks 6 (the code is in [`kde/`](kde/)).
 
-- The port keeps the same features, the same words, and the same data safety rules.
+```mermaid
+flowchart LR
+    upstream["<b>Clauds</b><br/>codeFi/clauds<br/>macOS · Swift"]
+    kde["<b>Clauds for KDE Plasma</b><br/>LemcheNET/clauds-kde<br/>C++ · Qt 6 · KF6"]
+    claude["Claude desktop app<br/>for Linux"]
+
+    upstream -- "behaviour and UX reference" --> kde
+    kde -- "switches accounts in" --> claude
+```
+
+The macOS app defines what the app does. The port decides how to do it on KDE Plasma, with the
+toolkit, the packaging, and the conventions of that desktop.
+
+| Rule | What it means for this port |
+| --- | --- |
+| **Native** | Qt 6 and KDE Frameworks 6, a StatusNotifierItem tray icon, KDE notifications, and the colors of your color scheme. |
+| **Faithful** | The same features, the same words, and the same data safety rules as the macOS app. A difference is made only when the platform needs it, and it is written down. |
+| **Separate** | Its own repository. The two projects do not share code. |
+| **Tested** | The switch and session logic is in `src/core`, which has no UI and has unit tests. |
+| **Packaged** | A `.deb` in a signed apt repository. |
+
 - It has no self-update. See [the differences](kde/README.md#use).
-- The macOS source is no longer in this repository, and the two projects do not share code. For the
-  macOS app, its download, and its documentation, go to the
-  [original repository](https://github.com/codeFi/clauds).
+- For the macOS app, its download, and its documentation, go to the
+  [original repository](https://github.com/codeFi/clauds). If you use this port, give the
+  original a star too.
 
 ## Third-party software
 
